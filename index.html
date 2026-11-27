@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SalesPulse CRM – Sales Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== SIDEBAR: each button opens the page named in data-page ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo"><span class="logo-mark"></span>SalesPulse</div>
+      <nav>
+        <button class="nav-link active" data-page="overview">▦ Dashboard Overview</button>
+        <button class="nav-link" data-page="revenue">↗ Revenue Analytics</button>
+        <button class="nav-link" data-page="team">☺ Team Performance</button>
+        <button class="nav-link" data-page="forecast">◔ Sales Forecasting</button>
+        <button class="nav-link" data-page="pipeline">☰ Sales Pipeline</button>
+        <button class="nav-link" data-page="products">▣ Product Performance</button>
+        <button class="nav-link" data-page="customers">◎ Customer Analytics</button>
+        <button class="nav-link" data-page="reports">⇩ Reports &amp; Export</button>
+      </nav>
+      <div class="profile"><div class="avatar">AR</div><div><strong>Ananya Rao</strong><div class="muted small">Sales Manager</div></div></div>
+    </aside>
+
+    <main class="main">
+      <!-- ===== TOP HEADER ===== -->
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="topbar-title">
+          <div class="small muted" id="breadcrumb"></div>
+          <h1 id="pageTitle"></h1>
+        </div>
+        <input type="search" id="searchBox" placeholder="Search deals" aria-label="Search deals">
+        <select id="dateRange" aria-label="Date range">
+          <option>Last 30 days</option><option>Last 90 days</option><option>This year</option>
+        </select>
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications">🔔</button>
+        <div class="avatar">AR</div>
+      </header>
+
+      <!-- ===== 1. OVERVIEW ===== -->
+      <section class="page active" id="overview">
+        <div class="kpi-grid" id="overviewKpis"></div>
+        <div class="grid-2">
+          <div class="card"><h3>Revenue trend</h3><div class="chart-box"><canvas id="overviewRevenue"></canvas></div></div>
+          <div class="card"><h3>Sales performance by rep</h3><div class="chart-box"><canvas id="overviewReps"></canvas></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3>Revenue distribution</h3><div class="chart-box"><canvas id="overviewDonut"></canvas></div></div>
+          <div class="card"><h3>Pipeline summary</h3><div id="pipelineSummary"></div></div>
+        </div>
+      </section>
+
+      <!-- ===== 2. REVENUE ===== -->
+      <section class="page" id="revenue">
+        <div class="kpi-grid" id="revenueKpis"></div>
+        <div class="grid-2">
+          <div class="card"><h3>Revenue trend (this year vs last year)</h3><div class="chart-box"><canvas id="revTrend"></canvas></div></div>
+          <div class="card"><h3>Monthly revenue comparison</h3><div class="chart-box"><canvas id="revMonthly"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- ===== 3. TEAM ===== -->
+      <section class="page" id="team">
+        <div class="kpi-grid" id="teamKpis"></div>
+        <div class="grid-2">
+          <div class="card"><h3>Sales vs target (₹ lakh)</h3><div class="chart-box"><canvas id="teamChart"></canvas></div></div>
+          <div class="card"><h3>Leaderboard</h3><div class="table-wrap"><table id="teamTable"></table></div></div>
+        </div>
+      </section>
+
+      <!-- ===== 4. FORECAST ===== -->
+      <section class="page" id="forecast">
+        <div class="kpi-grid" id="forecastKpis"></div>
+        <div class="card"><h3>Actual vs forecast revenue (dashed = forecast)</h3><div class="chart-box tall"><canvas id="forecastChart"></canvas></div></div>
+      </section>
+
+      <!-- ===== 5. PIPELINE (add-deal form lives here) ===== -->
+      <section class="page" id="pipeline">
+        <div class="kpi-grid" id="pipelineKpis"></div>
+        <div class="card">
+          <h3>Add a new deal</h3>
+          <form id="dealForm" class="deal-form" novalidate>
+            <label>Deal name<input name="dealName" type="text" placeholder="Orbit Retail renewal"></label>
+            <label>Contact name<input name="contactName" type="text" placeholder="Asha Nair"></label>
+            <label>Value (₹)<input name="dealValue" type="number" min="1" placeholder="450000"></label>
+            <label>Stage
+              <select name="dealStage"><option>Qualified</option><option>Proposal</option><option>Negotiation</option><option>Won</option></select>
+            </label>
+            <label>Status
+              <select name="dealStatus"><option>On track</option><option>At risk</option></select>
+            </label>
+            <button type="submit" class="btn primary">Add deal</button>
+          </form>
+          <p class="form-error" id="formError" role="alert"></p>
+        </div>
+        <div class="card"><h3>Deals</h3><div class="table-wrap"><table id="dealsTable"></table></div></div>
+      </section>
+
+      <!-- ===== 6. PRODUCTS ===== -->
+      <section class="page" id="products">
+        <div class="grid-2">
+          <div class="card"><h3>Product revenue (₹ lakh)</h3><div class="chart-box"><canvas id="productRevenue"></canvas></div></div>
+          <div class="card"><h3>Units sold</h3><div class="chart-box"><canvas id="productUnits"></canvas></div></div>
+        </div>
+        <div class="card"><h3>Product performance</h3><div class="table-wrap"><table id="productTable"></table></div></div>
+      </section>
+
+      <!-- ===== 7. CUSTOMERS ===== -->
+      <section class="page" id="customers">
+        <div class="kpi-grid" id="customerKpis"></div>
+        <div class="grid-2">
+          <div class="card"><h3>Customer growth</h3><div class="chart-box"><canvas id="customerGrowth"></canvas></div></div>
+          <div class="card"><h3>Customer segments</h3><div class="chart-box"><canvas id="customerSegments"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- ===== 8. REPORTS ===== -->
+      <section class="page" id="reports">
+        <div class="card">
+          <h3>Create a report</h3>
+          <form id="reportForm" class="deal-form" novalidate>
+            <label>Report name<input name="reportName" type="text" placeholder="November sales summary"></label>
+            <label>Data
+              <select name="reportSource"></select>
+            </label>
+            <button type="submit" class="btn primary">Add report</button>
+          </form>
+          <p class="form-error" id="reportError" role="alert"></p>
+        </div>
+        <div class="card"><h3>Reports</h3><div class="table-wrap"><table id="reportsTable"></table></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Libraries for Excel and PDF export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
