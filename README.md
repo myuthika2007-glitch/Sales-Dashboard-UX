@@ -4,8 +4,6 @@
 
 A responsive, interactive CRM sales dashboard built with plain HTML, CSS and JavaScript, with Chart.js for charts. It helps a sales team monitor revenue, track team performance, forecast sales, manage the pipeline and export reports.
 
-**Live demo:** https://YOURUSERNAME.github.io/REPO-NAME/
-
 ## Features
 
 - **Dashboard Overview** – KPI cards, revenue trend, sales by rep, revenue distribution and pipeline summary
